@@ -5,6 +5,7 @@ import express, {
 } from "express";
 import { userRoute } from "./modules/users/user.route";
 import { profileRoute } from "./modules/profile/profile.route";
+import { authRoute } from "./modules/auth/auth.route";
 
 const app: Application = express();
 
@@ -18,6 +19,9 @@ app.use("/api/v1/users", userRoute);
 
 // ProfileRoutes
 app.use("/api/v1/profiles", profileRoute);
+
+// AuthRoutes
+app.use("/api/v1/auth", authRoute)
 
 // Root API Response
 app.get("/", (req: Request, res: Response) => {
