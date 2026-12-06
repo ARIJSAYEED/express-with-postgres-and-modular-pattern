@@ -58,10 +58,10 @@ const deleteUserFromDB = async (id: string) => {
   return result;
 };
 
-
 export const userService = {
   createUserIntoDB,
   getAllUserFromDB,
   getSingleUserFromDB,
-  updateUserInDB,deleteUserFromDB
+  updateUserInDB,
+  deleteUserFromDB,
 };

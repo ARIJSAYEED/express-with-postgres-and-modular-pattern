@@ -4,5 +4,3 @@ export interface IUser {
   age?: number | null;
   password: string;
 }
-
-

@@ -19,6 +19,19 @@ export const initDB = async () => {
       update_at TIMESTAMP DEFAULT NOW()
       );
       `);
+
+    await pool.query(`
+        CREATE TABLE IF NOT EXISTS profile(
+        id SERIAL PRIMARY KEY,
+        user_id INT UNIQUE REFERENCES users(id) ON DELETE CASCADE,
+        bio TEXT,
+        address TEXT,
+        phone VARCHAR(15),
+        gender VARCHAR(15),
+        create_at TIMESTAMP DEFAULT NOW(),
+        update_at TIMESTAMP DEFAULT NOW()
+        )
+        `);
     console.log("Database connected!!");
   } catch (error) {
     console.log(error);
