@@ -105,11 +105,6 @@ const deleteUser = async (req: Request, res: Response) => {
   }
 };
 
-// const createProduct=async(req:Request,res:Response)=>{
-//   console.log(req.body);
-//   const result=await userService.getAllUserFromDB()
-// }
-
 export const userController = {
   createUser,
   getAllUser,

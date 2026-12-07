@@ -5,7 +5,7 @@ import bcrypt from "bcryptjs";
 const createUserIntoDB = async (payload: IUser) => {
   const { name, email, age, password } = payload;
   const hashPassword = await bcrypt.hash(password, 10);
-  console.log(hashPassword);
+  // console.log(hashPassword);
 
   const result = await pool.query(
     `
