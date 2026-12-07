@@ -7,7 +7,7 @@ const logger = async (req: Request, res: Response, next: NextFunction) => {
   const log = `Method : ${method} | URL : ${url} | Date : ${new Date().toISOString()}\n`;
 
   fs.appendFile("logger.txt", log, (err) => {
-    console.log(err);
+    if (err) console.error(err);
   });
 
   next();

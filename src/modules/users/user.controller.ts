@@ -40,7 +40,6 @@ const getSingleUser = async (req: Request, res: Response) => {
   try {
     const id = req.params.id;
     const result = await userService.getSingleUserFromDB(id as string);
-    // console.log(result.rows[0]);
     res.status(201).json({
       success: true,
       message: "User retrived successfully!",
