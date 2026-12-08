@@ -8,6 +8,7 @@ import { userRoute } from "./modules/users/user.route";
 import { profileRoute } from "./modules/profile/profile.route";
 import { authRoute } from "./modules/auth/auth.route";
 import logger from "./middleware/logger";
+import globalErrorHandler from "./middleware/globalErrorHandler";
 
 const app: Application = express();
 
@@ -36,5 +37,8 @@ app.get("/", (req: Request, res: Response) => {
     title: "Postgresql essentials and connecting express with postgres",
   });
 });
+
+// Global Error Handling Middleware
+app.use(globalErrorHandler);
 
 export default app;
